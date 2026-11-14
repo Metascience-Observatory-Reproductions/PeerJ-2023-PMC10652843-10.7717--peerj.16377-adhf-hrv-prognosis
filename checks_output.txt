@@ -1,0 +1,101 @@
+1. The generator parameters are the numbers printed in Tables 1, 2 and 3
+   poor SDNN（ms）: 3 (mu, sd) pairs on the 0.01 grid reproduce every cell, mu 139.59-139.60, sd 26.21-26.22
+   poor SDANN（ms）: 3 (mu, sd) pairs on the 0.01 grid reproduce every cell, mu 118.15-118.16, sd 16.81-16.82
+   poor LF（ms2）: 2 (mu, sd) pairs on the 0.01 grid reproduce every cell, mu 449.52-449.52, sd 12.57-12.58
+   poor Age (as a set): 309 (mu, sd) pairs on the 0.01 grid reproduce every cell, mu 71.25-71.47, sd 10.59-10.83
+   poor Length of hospital stay (as a set): 49 (mu, sd) pairs on the 0.01 grid reproduce every cell, mu 14.07-14.17, sd 2.57-2.65
+   good Age (as a set): 3 (mu, sd) pairs on the 0.01 grid reproduce every cell, mu 67.65-67.66, sd 9.84-9.85
+   good Length of hospital stay (as a set): 7 (mu, sd) pairs on the 0.01 grid reproduce every cell, mu 18.88-18.91, sd 4.54-4.57
+   the (mu, sd) printed in Tables 1-3 reproduces every cell in 30 of 30 blocks; it is the only pair on the 0.01 grid in 23 of them
+
+2. How close the generated values are to a rounding boundary
+   1920 cells; the smallest distance of mu + sd*z from a rounding boundary is 0.00008 of the last printed digit, so floating-point rounding cannot matter
+
+3. Sample mean and SD of the sheet against the paper's Tables 1, 2 and 3
+   7 of 60 printed means and SDs equal the sheet's own sample mean / SD rounded to 2 decimals
+   good Blood Urea Nitrogen: sheet mean 11.2928, SD 3.2406; paper 10.19 +- 3.32 (mean differs by 0.33 SD)
+   poor Total Cholesterol（mmol/L）: sheet mean 4.0387, SD 0.4910; paper 4.21 +- 0.56 (mean differs by 0.31 SD)
+   poor LVEF（%）: sheet mean 42.1797, SD 11.9962; paper 45.24 +- 11.23 (mean differs by 0.27 SD)
+   good HF（ms2）: sheet mean 135.5041, SD 12.5801; paper 132.54 +- 11.65 (mean differs by 0.25 SD)
+   the sheet mean differs from the printed mean by 0.02 SD or less in 4 of 30 blocks; by 0.11 SD on average (the sample mean of n = 31 or 97 standard normals is about 1/sqrt(n) = 0.18 or 0.10 SD)
+
+4. t statistics and P values of Tables 2 and 3 recomputed from the printed mean +- SD
+   Total Cholesterol（mmol/L）    printed t  1.659 P 0.100    recomputed |t|  1.659 P 0.0997
+   Triglycerides（mmol/L）        printed t  0.293 P 0.770    recomputed |t|  0.293 P 0.77
+   Blood Urea Nitrogen          printed t  1.589 P 0.115    recomputed |t|  1.589 P 0.115
+   LVEDd（cm）                    printed t  0.424 P 0.672    recomputed |t|  0.424 P 0.672
+   LVPWT（cm）                    printed t  1.280 P 0.203    recomputed |t|  1.280 P 0.203
+   LVEF（%）                      printed t  0.578 P 0.564    recomputed |t|  0.578 P 0.564
+   SDNN（ms）                     printed t  3.924 P <0.001   recomputed |t|  3.924 P 0.000142
+   SDANN（ms）                    printed t  4.520 P <0.001   recomputed |t|  4.520 P 1.41e-05
+   PNN50（%）                     printed t  2.676 P 0.018    recomputed |t|  2.676 P 0.00844
+   HF（ms2）                      printed t  2.132 P 0.035    recomputed |t|  2.132 P 0.035
+   LF（ms2）                      printed t 11.781 P <0.001   recomputed |t| 11.781 P 4.67e-22
+   LF/HF                        printed t 11.056 P <0.001   recomputed |t| 11.056 P 2.8e-20
+   12 of 12 printed t values equal the recomputed |t| (pooled, n = 31 and 97, to 0.01)
+   the printed P of PNN50 is 0.018; t = 2.676 with 126 degrees of freedom gives P = 0.0084; the other printed P values equal the P of their t
+   Table 1 Age                      printed t 1.746 P 0.083; recomputed from the printed mean +- SD |t| 1.746, P 0.0832
+   Table 1 BMI (kg/m²)              printed t 0.541 P 0.589; recomputed from the printed mean +- SD |t| 0.541, P 0.589
+   Table 1 Length of hospital stay  printed t 1.428 P 0.156; recomputed from the printed mean +- SD |t| 5.536, P 1.72e-07
+
+5. Table 1 (general characteristics) recomputed from the sheet
+   Age (years)              poor 69.48 +- 10.94, good 69.20 +- 8.44, t = 0.153, P = 0.878
+   BMI (kg/m2)              poor 22.51 +- 1.63, good 21.89 +- 1.64, t = 1.830, P = 0.0696
+   Length of hospital stay  poor 14.19 +- 3.42, good 19.56 +- 4.56, t = 6.018, P = 1.79e-08
+   paper: Age 71.27 +- 10.68 / 67.65 +- 9.84 (t 1.746, P 0.083); BMI 22.38 +- 1.64 / 22.19 +- 1.72 (t 0.541, P 0.589); stay 14.12 +- 2.59 / 18.89 +- 4.56 (t 1.428, P 0.156)
+   Gender: Male                 sheet 18/31 and 58/97 (paper 18 and 58); chi2 0.029, P 0.864 (paper 0.029, 0.865)
+   Smoking history              sheet 4/31 and 11/97 (paper 4 and 11); chi2 0.055, P 0.814 (paper 0.055, 0.814)
+   Alcohol consumption history  sheet 9/31 and 21/97 (paper 9 and 21); chi2 0.714, P 0.398 (paper 0.714, 0.398)
+   History of hypertension      sheet 12/31 and 27/97 (paper 12 and 27); chi2 1.311, P 0.252 (paper 1.311, 0.252)
+   History of diabetes          sheet 11/31 and 30/97 (paper 11 and 30); chi2 0.224, P 0.636 (paper 0.114, 0.736)
+   medication counts, poor/good: Diuretics 31/92 (paper 31/92); β-Blockers 22/65 (paper 22/65); ACEIs/ARB 19/64 (paper 19/64); Digoxin 1/3 (paper 1/3); Anticoagulants 30/91 (paper 30/91); Hormones 2/5 (paper 2/5); Antiarrhythmics 14/31 (paper 14/31)
+
+6. LF/HF against the LF and HF columns of the same patient
+   poor group: mean LF/HF column 1.89; mean of LF/HF computed per patient 3.94 (range 2.63 to 6.39); 0 of 31 patients have the column within 0.05 of LF/HF
+   good group: mean LF/HF column 1.08; mean of LF/HF computed per patient 2.99 (range 2.35 to 4.08); 0 of 97 patients have the column within 0.05 of LF/HF
+
+7. Columns not explained by the recipe, against every window of the 2,273 draws
+   (in row order for Num; as a set for the four others, by comparing sorted values with the printed mu and sd)
+   poor Num: largest |r| with a window of 31 draws: 0.63 (start 1440); the 24 reproduced blocks have |r| of 0.997 to 1.000
+   good Num: largest |r| with a window of 97 draws: 0.40 (start 1248); the 24 reproduced blocks have |r| of 0.997 to 1.000
+   poor Age                      as a set, windows equal to the sheet with the printed mu, sd: [31] of 2243 starts
+   poor BMI (kg/m²)              as a set, windows equal to the sheet with the printed mu, sd: [62] of 2243 starts
+   poor Length of hospital stay  as a set, windows equal to the sheet with the printed mu, sd: [93] of 2243 starts
+   good Age                      as a set, windows equal to the sheet with the printed mu, sd: [527] of 2177 starts
+   good BMI (kg/m²)              as a set, windows equal to the sheet with the printed mu, sd: [624] of 2177 starts
+   good Length of hospital stay  as a set, windows equal to the sheet with the printed mu, sd: [915] of 2177 starts
+
+8. Row order of the three Table 1 columns
+   poor Age rho -0.21, rows with the draw in its own position 1; BMI (kg/m²) rho +0.30, rows with the draw in its own position 1; Length of hospital stay rho -0.08, rows with the draw in its own position 2
+   good Age rho -0.18, rows with the draw in its own position 4; BMI (kg/m²) rho -0.04, rows with the draw in its own position 1; Length of hospital stay rho +0.04, rows with the draw in its own position 5
+   (rho of the generated order against the sheet order, expected about 0 for an unrelated order)
+
+9. Stream layout (0-based draw positions of randn after rng(0), one stream: poor group, then good group)
+   poor 17 blocks of 31 draws from position 0 (block: column, '-' = no column): 0:-, 1:Age, 2:BMI (kg/m²), 3:Length of hospital stay, 4:Total Cholesterol, 5:Triglycerides, 6:Blood Urea Nitrogen, 7:-, 8:LVPWT, 9:LVEDd, 10:LVEF, 11:SDNN, 12:SDANN, 13:PNN50, 14:HF, 15:LF, 16:LF/HF
+   good 18 blocks of 97 draws from position 527 (block: column, '-' = no column): 0:Age, 1:BMI (kg/m²), 2:-, 3:-, 4:Length of hospital stay, 5:Total Cholesterol, 6:Triglycerides, 7:Blood Urea Nitrogen, 8:LVEDd, 9:LVPWT, 10:LVEF, 11:SDNN, 12:SDANN, 13:PNN50, 14:-, 15:HF, 16:LF, 17:LF/HF
+   total 2273 draws = 17 x 31 + 18 x 97
+
+10. Table 4 and Table 5 against the sheet and the printed numbers
+   Table 4 Constant coefficient / standard error = 6.588, printed t 6.892, printed P <0.001; the printed t gives P = 2.5e-10 (123 df)
+   Table 4 SDNN     coefficient / standard error = 6.423, printed t 2.318, printed P <0.001; the printed t gives P = 0.022 (123 df)
+   Table 4 SDANN    coefficient / standard error = 5.756, printed t 2.411, printed P <0.001; the printed t gives P = 0.017 (123 df)
+   Table 4 PNN50    coefficient / standard error = -6.810, printed t -5.521, printed P <0.001; the printed t gives P = 1.9e-07 (123 df)
+   Table 4 LF/HF    coefficient / standard error = 5.892, printed t 2.241, printed P <0.001; the printed t gives P = 0.027 (123 df)
+   Table 5 SDNN     sensitivity 86.67 (nearest k/31: 87.10), specificity 70.12 (nearest k/97: 70.10); AUC printed 0.818, from the sheet 0.761 (poor higher)
+   Table 5 SDANN    sensitivity 80.15 (nearest k/31: 80.65), specificity 70.12 (nearest k/97: 70.10); AUC printed 0.684, from the sheet 0.707 (poor higher)
+   Table 5 PNN50    sensitivity 82.85 (nearest k/31: 83.87), specificity 67.69 (nearest k/97: 68.04); AUC printed 0.754, from the sheet 0.629 (poor lower)
+   Table 5 LF/HF    sensitivity 80.24 (nearest k/31: 80.65), specificity 72.19 (nearest k/97: 72.16); AUC printed 0.787, from the sheet 0.909 (poor higher)
+   Table 5 Combined sensitivity 88.97 (nearest k/31: 90.32), specificity 83.25 (nearest k/97: 83.51)
+
+11. Draws in the stream that no column accounts for, against the sheet's other columns
+   poor draws 0-30: largest |r| in row order with any binary or numeric column of the sheet 0.29 (Hormones)
+   poor draws 217-247: largest |r| in row order with any binary or numeric column of the sheet 0.33 (LVEDd（cm）)
+   good draws 721-817: largest |r| in row order with any binary or numeric column of the sheet 0.20 (Gender)
+   good draws 818-914: largest |r| in row order with any binary or numeric column of the sheet 0.16 (Age)
+   good draws 1885-1981: largest |r| in row order with any binary or numeric column of the sheet 0.20 (Age)
+   (the reproduced blocks have |r| of 0.997 to 1.000; the 'Medication usage' text is split into 7 yes/no columns)
+
+12. Row order of the BMI columns against sort keys taken from the stream
+   (windows of the 2,273 randn draws and of the first 30,000 NumPy random_sample draws, seed 5489; sheet BMI = generated BMI[argsort(key)] or its inverse)
+   poor BMI (kg/m²): 0 of 64426 candidate orders reproduce the sheet order
+   good BMI (kg/m²): 0 of 64162 candidate orders reproduce the sheet order
