@@ -24,11 +24,47 @@ What the paper says (Methods, Study subjects): "A retrospective analysis was per
 ## Finding
 
 ```matlab
-rng(0);  z = randn(2273, 1);                       % default generator, one stream
-blk = @(s, n) z(s+1 : s+n);                         % s = 0-based position in the stream
-chol_poor = round(4.21 + 0.56*blk(124, 31), 1);     % Table 2, poor group, total cholesterol
-chol_good = round(3.97 + 0.74*blk(1012, 97), 1);    % Table 2, good group
-bmi_poor  = round(22.38 + 1.64*blk(62, 31), 2);     % Table 1, poor group (same values, other row order)
+% MATLAB: the default generator (Mersenne Twister, seed 0), one stream of 2,273 normal draws.
+% (GNU Octave runs this, but its randn is a different algorithm and gives other numbers.)
+rng(0);  z = randn(2273, 1);
+blk = @(s, n) z(s+1 : s+n);                % s = 0-based position in the stream
+rnd = @(x, d) round(x * 10^d) / 10^d;      % round to d decimals
+
+% Poor prognosis group, n = 31, draws 0-526 (draws 0-30 and 217-247 match no column).
+% Table 1 columns: the sheet holds the same values in another row order.
+poor.age   = rnd(71.27  + 10.68*blk(31, 31),  0);
+poor.bmi   = rnd(22.38  +  1.64*blk(62, 31),  2);
+poor.stay  = rnd(14.12  +  2.59*blk(93, 31),  0);
+% Table 2 and 3 columns: equal to the sheet in row order.
+poor.chol  = rnd(4.21   +  0.56*blk(124, 31), 1);
+poor.tg    = rnd(1.29   +  0.45*blk(155, 31), 1);
+poor.bun   = rnd(11.25  +  2.94*blk(186, 31), 1);
+poor.lvpwt = rnd(0.93   +  0.06*blk(248, 31), 2);
+poor.lvedd = rnd(5.72   +  0.89*blk(279, 31), 2);
+poor.lvef  = rnd(45.24  + 11.23*blk(310, 31), 2);
+poor.sdnn  = rnd(139.59 + 26.22*blk(341, 31), 1);
+poor.sdann = rnd(118.15 + 16.82*blk(372, 31), 1);
+poor.pnn50 = rnd(9.65   +  1.15*blk(403, 31), 1);
+poor.hf    = rnd(125.41 + 25.87*blk(434, 31), 1);
+poor.lf    = rnd(449.52 + 12.57*blk(465, 31), 1);
+poor.lfhf  = rnd(1.89   +  0.41*blk(496, 31), 1);
+
+% Good prognosis group, n = 97, draws 527-2272 (721-914 and 1885-1981 match no column).
+good.age   = rnd(67.65  +  9.84*blk(527, 97),  0);
+good.bmi   = rnd(22.19  +  1.72*blk(624, 97),  2);
+good.stay  = rnd(18.89  +  4.56*blk(915, 97),  0);
+good.chol  = rnd(3.97   +  0.74*blk(1012, 97), 1);
+good.tg    = rnd(1.32   +  0.51*blk(1109, 97), 1);
+good.bun   = rnd(10.19  +  3.32*blk(1206, 97), 1);
+good.lvedd = rnd(5.65   +  0.77*blk(1303, 97), 2);
+good.lvpwt = rnd(0.91   +  0.08*blk(1400, 97), 2);
+good.lvef  = rnd(46.61  + 11.57*blk(1497, 97), 2);
+good.sdnn  = rnd(115.65 + 30.54*blk(1594, 97), 1);
+good.sdann = rnd(103.63 + 15.16*blk(1691, 97), 1);
+good.pnn50 = rnd(10.49  +  1.62*blk(1788, 97), 1);
+good.hf    = rnd(132.54 + 11.65*blk(1982, 97), 1);
+good.lf    = rnd(401.39 + 21.57*blk(2079, 97), 1);
+good.lfhf  = rnd(1.09   +  0.33*blk(2176, 97), 1);
 ```
 
 - 30 column blocks: 15 columns × 2 groups, 31 draws for the poor and 97 for the good group. The 24 blocks of Tables 2 and 3 equal the sheet column cell by cell. The 6 blocks of Table 1 (age, BMI, length of stay) equal the sheet column only after sorting both; the rows are in another order, and `compare.csv` pairs each published value with the generated value of the same rank (`<column>_draw` gives its stream position).
